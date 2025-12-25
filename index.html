@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-users"></i> </h1>
+            <p class="subtitle"></p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="user-count">Количество пользователей:</label>
+                <select id="user-count">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button id="load-users" class="btn-primary">
+                    <i class="fas fa-sync-alt"></i> Загрузить пользователей
+                </button>
+                <button id="clear-users" class="btn-secondary">
+                    <i class="fas fa-trash"></i> Очистить
+                </button>
+            </div>
+            <div class="control-group">
+                <div class="api-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Используется API: JSONPlaceholder</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Загрузка данных...</p>
+        </div>
+
+        <div class="error" id="error">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="error-message"></p>
+            <button id="retry-btn" class="btn-primary">Повторить попытку</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-user-check"></i>
+                <div>
+                    <h3>Загружено пользователей</h3>
+                    <p id="loaded-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h3>Время загрузки</h3>
+                    <p id="load-time">0 мс</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-database"></i>
+                <div>
+                    <h3>Источник данных</h3>
+                    <p>JSONPlaceholder API</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="users-container" id="users-container">
+            <!-- Сюда будут добавлены карточки пользователей -->
+        </div>
+
+        <footer>
+            
+            <p>API: <a href="https://jsonplaceholder.typicode.com/" target="_blank">JSONPlaceholder</a></p>
+        </footer>
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
